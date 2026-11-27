@@ -7,35 +7,40 @@ function DoctorCard({ doctor, onDelete }) {
 
     return (
         <div className="card">
-            <img
-                src={doctor.image}
-                alt={doctor.name}
-            />
+            <div className="card-img-wrapper">
+                <img
+                    src={doctor.image}
+                    alt={doctor.name}
+                />
+                <span className="card-badge">{doctor.experience} Yrs Exp</span>
+            </div>
 
-            <h3>{doctor.name}</h3>
+            <div className="card-content">
+                <h3>{doctor.name}</h3>
+                <span className="card-spec">{doctor.specialization}</span>
+                <p>{doctor.description}</p>
+            </div>
 
-            <p>{doctor.specialization}</p>
+            <div className="card-actions">
+                <Link to={`/doctors/${doctor.id}`}>
+                    👁️ View Details
+                </Link>
 
-            <p>⭐ {doctor.experience} Years Experience</p>
+                <Link to={`/edit-doctor/${doctor.id}`} className="edit-btn">
+                    ✏️ Edit Profile
+                </Link>
 
-            <Link to={`/doctors/${doctor.id}`}>
-                View Details
-            </Link>
+                <button className="delete-btn" onClick={() => onDelete(doctor.id)}>
+                    🗑️ Delete Doctor
+                </button>
 
-            <Link to={`/edit-doctor/${doctor.id}`} className="edit-btn">
-                Edit
-            </Link>
-
-            <button className="delete-btn" onClick={() => onDelete(doctor.id)}>
-                Delete
-            </button>
-
-            <button
-                className="favorite-btn"
-                onClick={() => dispatch(addFavorite(doctor))}
-            >
-                ❤️ Add to Favorites
-            </button>
+                <button
+                    className="favorite-btn"
+                    onClick={() => dispatch(addFavorite(doctor))}
+                >
+                    ❤️ Add to Favorites
+                </button>
+            </div>
         </div>
     );
 }

@@ -82,9 +82,12 @@ function Doctors() {
     return (
         <>
             <div className="page-header">
-                <h1>Our Doctors</h1>
+                <div>
+                    <h1>Our Medical Specialists</h1>
+                    <p className="page-header-subtitle">Find and connect with top doctors for specialized medical care</p>
+                </div>
                 <Link to="/add-doctor" className="btn-primary">
-                    + Add Doctor
+                    + Add New Doctor
                 </Link>
             </div>
 
@@ -92,7 +95,7 @@ function Doctors() {
             <div className="filters">
                 <input
                     type="text"
-                    placeholder="Search Doctor"
+                    placeholder="🔍 Search Doctor by Name..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                 />
@@ -103,14 +106,14 @@ function Doctors() {
                 >
                     {specializations.map((spec) => (
                         <option key={spec} value={spec}>
-                            {spec === "All" ? "All Specializations" : spec}
+                            {spec === "All" ? "🏥 All Specializations" : spec}
                         </option>
                     ))}
                 </select>
 
                 {hasConsultationFee && (
                     <select value={fee} onChange={(e) => setFee(e.target.value)}>
-                        <option value="All">All Fees</option>
+                        <option value="All">💳 All Consultation Fees</option>
                         <option value="Low">Low (&lt; ₹500)</option>
                         <option value="Medium">Medium (₹500 - ₹1000)</option>
                         <option value="High">High (&gt; ₹1000)</option>
@@ -118,17 +121,21 @@ function Doctors() {
                 )}
 
                 <select value={sort} onChange={(e) => setSort(e.target.value)}>
-                    <option value="">Sort Experience</option>
-                    <option value="high">High To Low</option>
-                    <option value="low">Low To High</option>
+                    <option value="">⭐ Sort by Experience</option>
+                    <option value="high">Experience: High to Low</option>
+                    <option value="low">Experience: Low to High</option>
                 </select>
             </div>
 
             {/* Doctors Grid */}
             {finalDoctors.length === 0 ? (
-                <p className="no-favorites">
-                    No doctors match your search or filter criteria.
-                </p>
+                <div className="no-favorites">
+                    <p style={{ fontSize: "2rem", marginBottom: "12px" }}>🔍</p>
+                    <h3 style={{ marginBottom: "8px", color: "var(--brand-burgundy)" }}>No Doctors Found</h3>
+                    <p style={{ color: "var(--text-muted)" }}>
+                        No doctors match your current search or filter criteria. Try adjusting your search query.
+                    </p>
+                </div>
             ) : (
                 <div className="doctors">
                     {finalDoctors.map((doctor) => (
