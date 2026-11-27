@@ -179,20 +179,13 @@ nav a:hover {
 }
 
 .page-header h1 {
-    margin-bottom: 0;
+    margin-bottom: 6px;
     position: relative;
-    display: inline-block;
+    display: block;
 }
 
 .page-header h1::after {
-    content: "";
-    position: absolute;
-    bottom: -20px;
-    left: 0;
-    width: 60px;
-    height: 4px;
-    background: var(--primary-btn);
-    border-radius: var(--radius-full);
+    display: none;
 }
 
 .page-header-subtitle {
@@ -673,6 +666,7 @@ nav a:hover {
 .auth-link a {
     color: var(--primary-btn);
     font-weight: 700;
+    margin-left: 6px;
 }
 
 .auth-link a:hover {
@@ -843,7 +837,7 @@ nav a:hover {
 
 .features {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 26px;
     padding: 10px 0 50px;
 }
